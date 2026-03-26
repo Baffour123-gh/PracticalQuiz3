@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Solar System</title>
+  <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>"></script>
+</head>
+<body>
+<a-scene
+  background="color: #03104A"
+  renderer="antialias: true"
+  cursor="rayOrigin: mouse">
+
+  <!-- ══════════ CAMERA with zoom + pan ══════════ -->
+  <a-entity
+    id="rig"
+    position="20 0 90"
+    rotation="0 0 0">
+    <a-camera
+      wasd-controls="acceleration: 200"
+      look-controls="pointerLockEnabled: false"
+      fov="60"
+      near="0.1"
+      far="10000">
+    </a-camera>
+  </a-entity>
+
+  <!-- ══════════ LIGHTS ══════════ -->
+  <a-light type="ambient"  color="#ffffff" intensity="0.55"></a-light>
+  <a-light type="point"    color="#FFE97A" intensity="6"  position="-48 0 0" distance="600" decay="1"></a-light>
+  <a-light type="point"    color="#FF7700" intensity="3"  position="-48 0 0" distance="200" decay="2"></a-light>
+
+  <!-- ══════════ STARS ══════════ -->
+  <a-sphere emissive="#ffffff" emissive-intensity="1" color="#ffffff" radius="0.18" position="-30  18 -120"></a-sphere>
+  <a-sphere emissive="#ffffff" emissive-intensity="1" color="#ffffff" radius="0.13" position=" -5  22 -130"></a-sphere>
+  <a-sphere emissive="#ffffff" emissive-intensity="1" color="#ffffff" radius="0.10" position=" 20   9 -115"></a-sphere>
+  <a-sphere emissive="#ffffff" emissive-intensity="1" color="#ffffff" radius="0.15" position=" 45  20 -125"></a-sphere>
+  <a-sphere emissive="#ffffff" emissive-intensity="1" color="#ffffff" radius="0.08" position=" 70  15 -120"></a-sphere>
+  <a-sphere emissive="#ffffff" emissive-intensity="1" color="#ffffff" radius="0.12" position=" 95  24 -130"></a-sphere>
+  <a-sphere emissive="#ffffff" emissive-intensity="1" color="#ffffff" radius="0.09" position="120  11 -118"></a-sphere>
+  <a-sphere emissive="#ffffff" emissive-intensity="1" color="#ffffff" radius="0.14" position="145  19 -125"></a-sphere>
+  <a-sphere emissive="#ffffff" emissive-intensity="1" color="#ffffff" radius="0.10" position="175  22 -120"></a-sphere>
+  <a-sphere emissive="#ffffff" emissive-intensity="1" color="#ffffff" radius="0.08" position="-35 -18 -122"></a-sphere>
+  <a-sphere emissive="#ffffff" emissive-intensity="1" color="#ffffff" radius="0.13" position=" 10 -22 -128"></a-sphere>
+  <a-sphere emissive="#ffffff" emissive-intensity="1" color="#ffffff" radius="0.11" position=" 38 -15 -116"></a-sphere>
+  <a-sphere emissive="#ffffff" emissive-intensity="1" color="#ffffff" radius="0.09" position=" 65 -20 -124"></a-sphere>
+  <a-sphere emissive="#ffffff" emissive-intensity="1" color="#ffffff" radius="0.15" position=" 90 -18 -120"></a-sphere>
+  <a-sphere emissive="#ffffff" emissive-intensity="1" color="#ffffff" radius="0.08" position="115 -23 -128"></a-sphere>
+  <a-sphere emissive="#ffffff" emissive-intensity="1" color="#ffffff" radius="0.12" position="140 -16 -115"></a-sphere>
+  <a-sphere emissive="#ffffff" emissive-intensity="1" color="#ffffff" radius="0.10" position="165 -21 -122"></a-sphere>
+  <a-sphere emissive="#ffffff" emissive-intensity="1" color="#ffffff" radius="0.09" position="-20   4 -118"></a-sphere>
+  <a-sphere emissive="#ffffff" emissive-intensity="1" color="#ffffff" radius="0.11" position=" 55  -5 -126"></a-sphere>
+  <a-sphere emissive="#ffffff" emissive-intensity="1" color="#ffffff" radius="0.13" position="105   6 -120"></a-sphere>
+  <a-sphere emissive="#ffffff" emissive-intensity="1" color="#ffffff" radius="0.08" position="155  -3 -125"></a-sphere>
+  <a-sphere emissive="#ffffff" emissive-intensity="1" color="#ffffff" radius="0.12" position="185   8 -118"></a-sphere>
+  <a-sphere emissive="#ffffff" emissive-intensity="1" color="#ffffff" radius="0.09" position="-10  -8 -130"></a-sphere>
+  <a-sphere emissive="#ffffff" emissive-intensity="1" color="#ffffff" radius="0.14" position=" 80  -2 -122"></a-sphere>
+  <a-sphere emissive="#ffffff" emissive-intensity="1" color="#ffffff" radius="0.10" position="130  -7 -126"></a-sphere>
+
+  <!-- ══════════ SUN — left side, big, glowing ══════════ -->
+  <!-- Outermost glow -->
+  <a-sphere position="-48 0 0" radius="16"  color="#FF2200" emissive="#FF2200" emissive-intensity="1" opacity="0.06" transparent="true" roughness="1"></a-sphere>
+  <a-sphere position="-48 0 0" radius="13"  color="#FF5500" emissive="#FF5500" emissive-intensity="1" opacity="0.12" transparent="true" roughness="1"></a-sphere>
+  <a-sphere position="-48 0 0" radius="11"  color="#FF8800" emissive="#FF8800" emissive-intensity="1" opacity="0.22" transparent="true" roughness="1"></a-sphere>
+  <a-sphere position="-48 0 0" radius="9.5" color="#FFAA00" emissive="#FFAA00" emissive-intensity="1" opacity="0.32" transparent="true" roughness="1"></a-sphere>
+  <!-- Sun core — spins slowly -->
+  <a-sphere
+    position="-48 0 0"
+    radius="8"
+    color="#FDB813"
+    emissive="#FF8800"
+    emissive-intensity="1"
+    roughness="1"
+    metalness="0"
+    animation="property: rotation; from: 0 0 0; to: 0 360 0; dur: 14000; loop: true; easing: linear">
+  </a-sphere>
+  <!-- SUN label -->
+  <a-text value="SUN" position="-48 -10.5 0" align="center" color="#FFFFFF" width="30" font="https://cdn.aframe.io/fonts/Exo2Bold.fnt"></a-text>
+
+  <!-- ══════════ ORBIT ARCS — tori flat on XZ plane viewed from front ══════════ -->
+  <!-- Each torus is centred on the sun x=-48, radius = distance to planet -->
+  <a-torus position="-48 0 0" radius="14"  radius-tubular="0.07" color="#2244AA" opacity="0.40" transparent="true" rotation="90 0 0" segments-radial="120"></a-torus>
+  <a-torus position="-48 0 0" radius="22"  radius-tubular="0.07" color="#2244AA" opacity="0.40" transparent="true" rotation="90 0 0" segments-radial="120"></a-torus>
+  <a-torus position="-48 0 0" radius="31"  radius-tubular="0.07" color="#2244AA" opacity="0.40" transparent="true" rotation="90 0 0" segments-radial="120"></a-torus>
+  <a-torus position="-48 0 0" radius="40"  radius-tubular="0.07" color="#2244AA" opacity="0.40" transparent="true" rotation="90 0 0" segments-radial="120"></a-torus>
+  <a-torus position="-48 0 0" radius="52"  radius-tubular="0.07" color="#2244AA" opacity="0.40" transparent="true" rotation="90 0 0" segments-radial="120"></a-torus>
+  <a-torus position="-48 0 0" radius="64"  radius-tubular="0.07" color="#2244AA" opacity="0.40" transparent="true" rotation="90 0 0" segments-radial="120"></a-torus>
+  <a-torus position="-48 0 0" radius="76"  radius-tubular="0.07" color="#2244AA" opacity="0.40" transparent="true" rotation="90 0 0" segments-radial="120"></a-torus>
+  <a-torus position="-48 0 0" radius="88"  radius-tubular="0.07" color="#2244AA" opacity="0.40" transparent="true" rotation="90 0 0" segments-radial="120"></a-torus>
+  <a-torus position="-48 0 0" radius="100" radius-tubular="0.07" color="#2244AA" opacity="0.40" transparent="true" rotation="90 0 0" segments-radial="120"></a-torus>
+
+  <!-- ══════════════════════════════════════════════════════
+       PLANETS — pivot entity at sun position (-48,0,0)
+       animation rotates pivot → planet orbits sun
+       second animation on sphere = self-rotation (spin)
+  ══════════════════════════════════════════════════════ -->
+
+  <!-- ── MERCURY  grey  orbit r=14  5s ── -->
+  <a-entity position="-48 0 0"
+    animation="property: rotation; from: 0 0 0; to: 0 360 0; dur: 5000; loop: true; easing: linear">
+    <a-sphere position="14 0 0" radius="1.1"
+      color="#B0A090" emissive="#554433" emissive-intensity="0.15"
+      roughness="1" metalness="0"
+      animation="property: rotation; from: 0 0 0; to: 0 360 0; dur: 3000; loop: true; easing: linear">
+    </a-sphere>
+    <a-text value="MERCURY" position="14 2.6 0" align="center" color="#FFFFFF" width="9" font="https://cdn.aframe.io/fonts/Exo2Bold.fnt"></a-text>
+  </a-entity>
+
+  <!-- ── VENUS  orange-red  orbit r=22  12s ── -->
+  <a-entity position="-48 0 0"
+    animation="property: rotation; from: 0 40 0; to: 0 400 0; dur: 12000; loop: true; easing: linear">
+    <a-sphere position="22 0 0" radius="1.8"
+      color="#CC5522" emissive="#882200" emissive-intensity="0.20"
+      roughness="0.9" metalness="0"
+      animation="property: rotation; from: 0 0 0; to: 0 360 0; dur: 4500; loop: true; easing: linear">
+    </a-sphere>
+    <a-text value="VENUS" position="22 3.4 0" align="center" color="#FFFFFF" width="9" font="https://cdn.aframe.io/fonts/Exo2Bold.fnt"></a-text>
+  </a-entity>
+
+  <!-- ── EARTH  blue  orbit r=31  20s ── -->
+  <a-entity position="-48 0 0"
+    animation="property: rotation; from: 0 80 0; to: 0 440 0; dur: 20000; loop: true; easing: linear">
+    <!-- Earth sphere -->
+    <a-sphere position="31 0 0" radius="2.0"
+      color="#1A6DB8" emissive="#0A2255" emissive-intensity="0.15"
+      roughness="0.8" metalness="0"
+      animation="property: rotation; from: 0 0 0; to: 0 360 0; dur: 4000; loop: true; easing: linear">
+    </a-sphere>
+    <a-text value="EARTH" position="31 3.8 0" align="center" color="#FFFFFF" width="9" font="https://cdn.aframe.io/fonts/Exo2Bold.fnt"></a-text>
+    <!-- Moon pivot around Earth -->
+    <a-entity position="31 0 0"
+      animation="property: rotation; from: 0 0 0; to: 0 360 0; dur: 3200; loop: true; easing: linear">
+      <!-- Moon orbits in XZ plane so it goes above/below Earth visually -->
+      <a-sphere position="0 4.0 0" radius="0.55"
+        color="#CCCCCC" emissive="#555555" emissive-intensity="0.1"
+        roughness="1" metalness="0">
+      </a-sphere>
+      <a-text value="MOON" position="0 5.3 0" align="center" color="#AAAAAA" width="6" font="https://cdn.aframe.io/fonts/Exo2Bold.fnt"></a-text>
+    </a-entity>
+  </a-entity>
+
+  <!-- ── MARS  bright red  orbit r=40  33s ── -->
+  <a-entity position="-48 0 0"
+    animation="property: rotation; from: 0 120 0; to: 0 480 0; dur: 33000; loop: true; easing: linear">
+    <a-sphere position="40 0 0" radius="1.5"
+      color="#DD2200" emissive="#881100" emissive-intensity="0.25"
+      roughness="1" metalness="0"
+      animation="property: rotation; from: 0 0 0; to: 0 360 0; dur: 4100; loop: true; easing: linear">
+    </a-sphere>
+    <a-text value="MARS" position="40 3.1 0" align="center" color="#FFFFFF" width="9" font="https://cdn.aframe.io/fonts/Exo2Bold.fnt"></a-text>
+  </a-entity>
+
+  <!-- ── JUPITER  tan/sandy  orbit r=52  65s  (biggest planet) ── -->
+  <a-entity position="-48 0 0"
+    animation="property: rotation; from: 0 160 0; to: 0 520 0; dur: 65000; loop: true; easing: linear">
+    <a-sphere position="52 0 0" radius="4.2"
+      color="#C8A050" emissive="#664410" emissive-intensity="0.15"
+      roughness="0.9" metalness="0"
+      animation="property: rotation; from: 0 0 0; to: 0 360 0; dur: 2000; loop: true; easing: linear">
+    </a-sphere>
+    <a-text value="JUPITER" position="52 6.2 0" align="center" color="#FFFFFF" width="11" font="https://cdn.aframe.io/fonts/Exo2Bold.fnt"></a-text>
+  </a-entity>
+
+  <!-- ── SATURN  pale yellow + rings  orbit r=64  110s ── -->
+  <a-entity position="-48 0 0"
+    animation="property: rotation; from: 0 200 0; to: 0 560 0; dur: 110000; loop: true; easing: linear">
+    <a-sphere position="64 0 0" radius="3.4"
+      color="#E8D090" emissive="#886622" emissive-intensity="0.15"
+      roughness="0.9" metalness="0"
+      animation="property: rotation; from: 0 0 0; to: 0 360 0; dur: 2300; loop: true; easing: linear">
+    </a-sphere>
+    <!-- Inner ring -->
+    <a-torus position="64 0 0" radius="6.0" radius-tubular="0.90" color="#C4993A" opacity="0.88" rotation="75 0 30" segments-radial="80"></a-torus>
+    <!-- Outer ring -->
+    <a-torus position="64 0 0" radius="8.0" radius-tubular="0.40" color="#A87D28" opacity="0.55" rotation="75 0 30" segments-radial="80"></a-torus>
+    <a-text value="SATURN" position="64 5.6 0" align="center" color="#FFFFFF" width="11" font="https://cdn.aframe.io/fonts/Exo2Bold.fnt"></a-text>
+  </a-entity>
+
+  <!-- ── URANUS  cyan  orbit r=76  190s ── -->
+  <a-entity position="-48 0 0"
+    animation="property: rotation; from: 0 240 0; to: 0 600 0; dur: 190000; loop: true; easing: linear">
+    <a-sphere position="76 0 0" radius="2.5"
+      color="#3AACCC" emissive="#116677" emissive-intensity="0.20"
+      roughness="0.8" metalness="0"
+      animation="property: rotation; from: 0 0 0; to: 0 360 0; dur: 3500; loop: true; easing: linear">
+    </a-sphere>
+    <!-- Uranus sideways ring -->
+    <a-torus position="76 0 0" radius="3.8" radius-tubular="0.16" color="#55CCDD" opacity="0.55" rotation="10 0 90" segments-radial="80"></a-torus>
+    <a-text value="URANUS" position="76 4.4 0" align="center" color="#FFFFFF" width="11" font="https://cdn.aframe.io/fonts/Exo2Bold.fnt"></a-text>
+  </a-entity>
+
+  <!-- ── NEPTUNE  dark teal  orbit r=88  320s ── -->
+  <a-entity position="-48 0 0"
+    animation="property: rotation; from: 0 280 0; to: 0 640 0; dur: 320000; loop: true; easing: linear">
+    <a-sphere position="88 0 0" radius="2.3"
+      color="#2A7A99" emissive="#0A2A44" emissive-intensity="0.20"
+      roughness="0.8" metalness="0"
+      animation="property: rotation; from: 0 0 0; to: 0 360 0; dur: 3600; loop: true; easing: linear">
+    </a-sphere>
+    <a-text value="NEPTUNE" position="88 4.1 0" align="center" color="#FFFFFF" width="11" font="https://cdn.aframe.io/fonts/Exo2Bold.fnt"></a-text>
+  </a-entity>
+
+  <!-- ── PLUTO  small tan  orbit r=100  600s ── -->
+  <a-entity position="-48 0 0"
+    animation="property: rotation; from: 0 320 0; to: 0 680 0; dur: 600000; loop: true; easing: linear">
+    <a-sphere position="100 0 0" radius="0.80"
+      color="#C8A880" emissive="#664422" emissive-intensity="0.15"
+      roughness="1" metalness="0">
+    </a-sphere>
+    <a-text value="PLUTO" position="100 2.3 0" align="center" color="#FFFFFF" width="8" font="https://cdn.aframe.io/fonts/Exo2Bold.fnt"></a-text>
+  </a-entity>
+
+</a-scene>
+</body>
+</html>
